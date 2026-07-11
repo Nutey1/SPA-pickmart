@@ -1,0 +1,1 @@
+export { useAcceptRegister } from './model/useAcceptRegister'

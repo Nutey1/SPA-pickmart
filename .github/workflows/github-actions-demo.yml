@@ -1,0 +1,44 @@
+name: GitHub Actions Demo
+run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
+on: [push]
+jobs:
+  init:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: 
+        node-version: [ 22.x ]
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Starting Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with: 
+          node-version: ${{ matrix.node-version }}
+      - name: install modules client
+        working-directory: ./client
+        run: npm install
+
+      - name: build client
+        working-directory: ./client
+        run: npm run build
+
+      - name: test client
+        working-directory: ./client
+        run: npm run test
+
+      - name: install modules server
+        working-directory: ./server
+        run:  npm install --legacy-peer-deps
+
+      # - name: seed server
+      #   working-directory: ./server
+      #   run: npm run seed
+
+      - name: build server
+        working-directory: ./server
+        run: npm run build
+
+      - name: test server
+        working-directory: ./client
+        run: echo "Тестов как и скрипта пока нет"
+

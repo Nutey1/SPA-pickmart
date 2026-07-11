@@ -1,0 +1,37 @@
+services:
+  postgres:
+  image: postgres:15-alpine
+  enviroment:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: 123456
+    POSTGRES_DB: pickmart
+  volumes:
+    - pgdata:/var/lib/postgresql/data
+  ports:
+    - "5432:5432"
+  healtcheck:
+    test: ["CMD-SHELL", "pg_isready -U user"]
+    interval: 5s
+    timeout: 3s
+    retries: 5
+
+  server: 
+    build: ./server
+    ports:
+      - "3001:3000"
+    environment: 
+      - DATABASE_URL=postgresql://postgres:123456@postgres:5432/pickmart
+    depend_on:
+      postgres:
+        confition: service_healthy
+
+  client:
+    build: ./client
+    ports: 
+      - "80:80"
+    depends_on:
+      - server
+
+  volumes: 
+    pgdata:
+    
